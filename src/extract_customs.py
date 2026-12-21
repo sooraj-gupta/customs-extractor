@@ -70,8 +70,14 @@ def call_claude(prompt: str, pdf_b64: str, max_tokens: int = 2048) -> str:
             ]
         }]
     )
+    # Model may return thinking blocks; use only the text block(s).
     print(resp)
-    return resp.content[0].text.strip()
+    text = "".join(
+        getattr(block, "text", "") or ""
+        for block in resp.content
+        if getattr(block, "type", "") == "text"
+    )
+    return text.strip()
 
 
 def page_to_b64(pdf_path: str, page_idx: int) -> str:
