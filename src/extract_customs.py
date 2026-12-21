@@ -47,7 +47,7 @@ def get_api_key() -> str:
 def call_claude(prompt: str, pdf_b64: str, max_tokens: int = 2048) -> str:
     client = anthropic.Anthropic(api_key=get_api_key())
     resp = client.messages.create(
-        model="claude-sonnet-4-20250514",
+        model="claude-sonnet-5-5",
         max_tokens=max_tokens,
         system=(
             "You are a data extraction assistant. "
